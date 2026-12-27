@@ -1,7 +1,7 @@
 # Project Notebook Index
 
 
-Original project lessons across three learning days. Each notebook is a connected build, test, and evaluation sequence; no source-repository files or datasets are included.
+Original project lessons across three learning days. Each notebook builds a runnable application through staged implementation, integration, adversarial/operational testing, and a concrete handoff artifact. Hosted calls remain opt-in; no source-repository files or datasets are included.
 
 
 ## Day 1 — Model interfaces and reliable outputs

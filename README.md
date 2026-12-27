@@ -6,7 +6,7 @@ The curriculum uses new synthetic examples and does not include source-repositor
 
 ## Learning path
 
-See [`notebooks/README.md`](notebooks/README.md) for the 12 project notebooks, grouped by day. Each notebook is designed to run top-to-bottom: define the problem, implement a working path, test failure modes, measure results, and hand off the project state.
+See [`notebooks/README.md`](notebooks/README.md) for the 12 project notebooks, grouped by day. Each notebook is a standalone project: define a product contract, implement connected stages, run an end-to-end integration, test failure and adversarial paths, measure results, and produce an acceptance-checked handoff artifact. The curriculum tests every notebook in order without network access.
 
 ## Run locally
 

@@ -34,9 +34,10 @@ class CurriculumTests(unittest.TestCase):
                     if cell["cell_type"] == "markdown"
                 )
                 code_lines = sum(len("".join(cell["source"]).splitlines()) for cell in code)
-                self.assertGreaterEqual(code_lines, 100)
+                self.assertGreaterEqual(code_lines, 165)
                 self.assertIn("Project brief", markdown)
                 self.assertIn("Handoff", markdown)
+                self.assertIn("acceptance", markdown.lower())
                 for cell in code:
                     compile("".join(cell["source"]), f"{path.name}:cell", "exec")
 
@@ -54,6 +55,9 @@ class CurriculumTests(unittest.TestCase):
                                 compile("".join(cell["source"]), f"{path.name}:{index}", "exec"),
                                 scope,
                             )
+                self.assertEqual(scope["project_deliverable"]["status"], "ready")
+                self.assertTrue(scope["project_deliverable"]["artifact"])
+                self.assertTrue(scope["project_summary"]["acceptance_passed"])
 
     def test_fixtures_are_synthetic_and_contain_no_contact_fields(self):
         for path in (ROOT / "data").glob("*.jsonl"):
