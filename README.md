@@ -6,7 +6,7 @@ The curriculum uses new synthetic examples and does not include source-repositor
 
 ## Learning path
 
-See [`notebooks/README.md`](notebooks/README.md) for the 12 project notebooks, grouped by day. Each notebook is a standalone project: define a product contract, implement connected stages, run an end-to-end integration, test failure and adversarial paths, measure results, and produce an acceptance-checked handoff artifact. The curriculum tests every notebook in order without network access.
+See [`notebooks/README.md`](notebooks/README.md) for the 12 core project notebooks and 4 added multi-agent architecture labs. Each notebook is a standalone project: define a product contract, implement connected stages, run an end-to-end integration, test failure and adversarial paths, measure results, and produce an acceptance-checked handoff artifact. The curriculum tests every core notebook in order without network access.
 
 ## Run locally
 

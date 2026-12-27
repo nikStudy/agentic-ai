@@ -23,8 +23,10 @@ class CurriculumTests(unittest.TestCase):
             text=True,
         )
         paths = sorted(NOTEBOOK_DIR.glob("*.ipynb"))
-        self.assertEqual(len(paths), 12)
-        for path in paths:
+        self.assertEqual(len(paths), 16)
+        original_paths = [path for path in paths if path.name[:2].isdigit() and int(path.name[:2]) <= 12]
+        self.assertEqual(len(original_paths), 12)
+        for path in original_paths:
             with self.subTest(notebook=path.name):
                 notebook = json.loads(path.read_text(encoding="utf-8"))
                 code = [cell for cell in notebook["cells"] if cell["cell_type"] == "code"]
@@ -67,6 +69,12 @@ class CurriculumTests(unittest.TestCase):
                 self.assertNotRegex(serialized, r'"(email|phone|mobile|password|api_key)"\s*:')
                 if "fictional" in record:
                     self.assertIs(record["fictional"], True)
+        for path in (NOTEBOOK_DIR).glob("*.ipynb"):
+            serialized = path.read_text(encoding="utf-8").lower()
+            self.assertNotRegex(
+                serialized,
+                r"user[_-]?id|base_uri|cloudfunctions\.net|/users/|/home/|[a-z0-9_.+-]+@[a-z0-9.-]+\.[a-z]{2,}",
+            )
 
 
 if __name__ == "__main__":

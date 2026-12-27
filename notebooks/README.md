@@ -35,3 +35,13 @@ Original project lessons across three learning days. Each notebook builds a runn
 - [Project 11 — Multimodal Retrieval from Synthetic Visual Evidence](11_multimodal_evidence_project.ipynb) — Build a provenance-aware index for fictional diagrams, combine OCR and captions with text evidence, and define a safe optional Groq vision call.
 
 - [Project 12 — Tracing, Evaluation, and Production Readiness](12_observability_and_release_project.ipynb) — Operate the complete service desk assistant with privacy-aware traces, quality and latency indicators, canary decisions, deletion reconciliation, and an auditable release gate.
+
+## Added multi-agent architecture projects
+
+- [Project 13 — Agent-to-Agent Protocol Lab](13_agent_to_agent_protocol_lab.ipynb) — Model discoverable agent capabilities, structured message envelopes, task state, and a deterministic client-server handoff.
+
+- [Project 14 — LLM-Free Supervisor Routing](14_supervisor_routing_project.ipynb) — Route requests across research, plotting, and coding workers with explicit policies, bounded delegation, and fallback behavior.
+
+- [Project 15 — Peer Agent Network](15_peer_agent_network_project.ipynb) — Build a directed peer network with role-specific worker nodes and a terminal coordinator.
+
+- [Project 16 — Hierarchical Team Coordination](16_hierarchical_team_coordination_project.ipynb) — Compose nested research and writing teams behind a top-level supervisor, with local-only artifacts and synthetic prompts.
