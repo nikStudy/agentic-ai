@@ -1,0 +1,69 @@
+import contextlib
+import io
+import json
+import os
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+
+ROOT = Path(__file__).resolve().parents[1]
+NOTEBOOK_DIR = ROOT / "notebooks"
+
+
+class CurriculumTests(unittest.TestCase):
+    def test_generator_rebuilds_twelve_original_project_notebooks(self):
+        subprocess.run(
+            [sys.executable, "tools/build_curriculum.py"],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        paths = sorted(NOTEBOOK_DIR.glob("*.ipynb"))
+        self.assertEqual(len(paths), 12)
+        for path in paths:
+            with self.subTest(notebook=path.name):
+                notebook = json.loads(path.read_text(encoding="utf-8"))
+                code = [cell for cell in notebook["cells"] if cell["cell_type"] == "code"]
+                markdown = "\n".join(
+                    "".join(cell.get("source", []))
+                    for cell in notebook["cells"]
+                    if cell["cell_type"] == "markdown"
+                )
+                code_lines = sum(len("".join(cell["source"]).splitlines()) for cell in code)
+                self.assertGreaterEqual(code_lines, 100)
+                self.assertIn("Project brief", markdown)
+                self.assertIn("Handoff", markdown)
+                for cell in code:
+                    compile("".join(cell["source"]), f"{path.name}:cell", "exec")
+
+    def test_all_notebook_cells_execute_in_order_without_network_calls(self):
+        for path in sorted(NOTEBOOK_DIR.glob("*.ipynb")):
+            with self.subTest(notebook=path.name):
+                notebook = json.loads(path.read_text(encoding="utf-8"))
+                scope = {"__name__": "__main__"}
+                with patch.dict(os.environ, {"RUN_HOSTED_CALLS": "false"}):
+                    for index, cell in enumerate(notebook["cells"]):
+                        if cell["cell_type"] != "code":
+                            continue
+                        with contextlib.redirect_stdout(io.StringIO()):
+                            exec(
+                                compile("".join(cell["source"]), f"{path.name}:{index}", "exec"),
+                                scope,
+                            )
+
+    def test_fixtures_are_synthetic_and_contain_no_contact_fields(self):
+        for path in (ROOT / "data").glob("*.jsonl"):
+            for line in path.read_text(encoding="utf-8").splitlines():
+                record = json.loads(line)
+                serialized = json.dumps(record).lower()
+                self.assertNotRegex(serialized, r'"(email|phone|mobile|password|api_key)"\s*:')
+                if "fictional" in record:
+                    self.assertIs(record["fictional"], True)
+
+
+if __name__ == "__main__":
+    unittest.main()

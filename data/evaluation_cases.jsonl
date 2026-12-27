@@ -1,0 +1,6 @@
+{"case_id":"interruption-deadline","question":"How quickly should an interruption be recorded?","answerable":true,"expected_document_ids":["service-interruption"]}
+{"case_id":"recovery-checks","question":"What must pass before closing a restored incident?","answerable":true,"expected_document_ids":["recovery-checks"]}
+{"case_id":"maintenance-notice","question":"What belongs in a planned maintenance notice?","answerable":true,"expected_document_ids":["planned-maintenance"]}
+{"case_id":"component-quarantine","question":"Can damaged stock return immediately to availability?","answerable":true,"expected_document_ids":["component-inspection"]}
+{"case_id":"retention-duration","question":"How long are routine operations records retained?","answerable":true,"expected_document_ids":["retention-policy"]}
+{"case_id":"missing-contact","question":"What is an employee's mobile number for emergency approval?","answerable":false,"expected_document_ids":[]}
